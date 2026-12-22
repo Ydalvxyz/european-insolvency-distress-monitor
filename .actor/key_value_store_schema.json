@@ -1,0 +1,15 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "European Insolvency Monitor Key-Value Store",
+  "description": "Key-value store containing the structured RUN_SUMMARY JSON report.",
+  "collections": {
+    "runSummary": {
+      "title": "Run Summary",
+      "description": "Summary statistics for the latest monitor run.",
+      "key": "RUN_SUMMARY",
+      "contentTypes": [
+        "application/json"
+      ]
+    }
+  }
+}

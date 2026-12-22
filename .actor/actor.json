@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "european-insolvency-distress-monitor",
+  "title": "European Corporate Insolvency & Distress Monitor",
+  "description": "Structured cross-border European corporate insolvency, bankruptcy, winding-up, and commercial court distress feed from official government APIs: UK The Gazette, France BODACC, and Switzerland SHAB/SOGC.",
+  "version": "0.1",
+  "meta": {
+    "templateId": "ts-start",
+    "generatedBy": "Grok Bot"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,218 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "recordId": {
+        "type": "string",
+        "description": "Deterministic unique record identifier",
+        "nullable": true,
+        "example": "uk-gazette-insolvency-a1b2c3d4e5f60718"
+      },
+      "source": {
+        "type": "string",
+        "description": "Source registry identifier",
+        "enum": [
+          "uk-gazette-insolvency",
+          "france-bodacc-insolvency",
+          "switzerland-shab-bankruptcy"
+        ],
+        "nullable": true,
+        "example": "uk-gazette-insolvency"
+      },
+      "sourceName": {
+        "type": "string",
+        "description": "Human-readable name of the official registry",
+        "nullable": true,
+        "example": "UK The Gazette (Insolvency)"
+      },
+      "countryCode": {
+        "type": "string",
+        "description": "ISO 3166-1 alpha-2 country code",
+        "enum": [
+          "GB",
+          "FR",
+          "CH"
+        ],
+        "nullable": true,
+        "example": "GB"
+      },
+      "jurisdiction": {
+        "type": "string",
+        "description": "Country or jurisdiction name",
+        "nullable": true,
+        "example": "United Kingdom"
+      },
+      "entityName": {
+        "type": "string",
+        "description": "Name of the distressed or insolvent entity",
+        "nullable": true,
+        "example": "EXAMPLE MANUFACTURING LTD"
+      },
+      "registrationNumber": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Company registration number (UK Companies House, French SIREN/RCS, or Swiss UID) if available",
+        "nullable": true,
+        "example": "06849443"
+      },
+      "noticeType": {
+        "type": "string",
+        "description": "Official insolvency procedure or notice category",
+        "nullable": true,
+        "example": "Resolutions for Winding Up"
+      },
+      "noticeCode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Official registry notice code or rubric code",
+        "nullable": true,
+        "example": "2441"
+      },
+      "referenceId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Official publication or notice reference number",
+        "nullable": true,
+        "example": "5279379"
+      },
+      "courtOrOffice": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Issuing commercial court, bankruptcy office, or registrar",
+        "nullable": true,
+        "example": "Konkursamt Aargau"
+      },
+      "location": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "City, canton, department, or region of the entity or office",
+        "nullable": true,
+        "example": "Marseille, Bouches-du-Rhône"
+      },
+      "publishedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Publication timestamp in ISO 8601 format",
+        "nullable": true,
+        "example": "2026-12-22T00:00:00.000Z"
+      },
+      "language": {
+        "type": "string",
+        "description": "Primary language code of the notice",
+        "nullable": true,
+        "example": "en"
+      },
+      "summary": {
+        "type": "string",
+        "description": "Plain-text summary or notice excerpt",
+        "nullable": true,
+        "example": "Resolution for winding up of Example Manufacturing Ltd."
+      },
+      "url": {
+        "type": "string",
+        "description": "Direct official URL to the notice on the government portal",
+        "nullable": true,
+        "example": "https://www.thegazette.co.uk/notice/5279379"
+      },
+      "contentHash": {
+        "type": "string",
+        "description": "SHA-256 hash of canonical notice fields for change detection",
+        "nullable": true,
+        "example": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "description": "ISO 8601 timestamp when the Actor collected this notice",
+        "nullable": true,
+        "example": "2026-12-22T20:00:00.000Z"
+      },
+      "metadata": {
+        "type": "object",
+        "description": "Registry-specific structured metadata",
+        "properties": {},
+        "required": [],
+        "additionalProperties": true,
+        "nullable": true,
+        "example": {
+          "noticeStatus": "published"
+        }
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Key European corporate insolvency and distress notice fields",
+      "transformation": {
+        "fields": [
+          "publishedAt",
+          "countryCode",
+          "entityName",
+          "registrationNumber",
+          "noticeType",
+          "courtOrOffice",
+          "location",
+          "sourceName",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "publishedAt": {
+            "label": "Published",
+            "format": "date"
+          },
+          "countryCode": {
+            "label": "Country",
+            "format": "text"
+          },
+          "entityName": {
+            "label": "Entity Name",
+            "format": "text"
+          },
+          "registrationNumber": {
+            "label": "Reg. No.",
+            "format": "text"
+          },
+          "noticeType": {
+            "label": "Procedure / Notice",
+            "format": "text"
+          },
+          "courtOrOffice": {
+            "label": "Court / Office",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "sourceName": {
+            "label": "Registry",
+            "format": "text"
+          },
+          "url": {
+            "label": "Official Notice",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

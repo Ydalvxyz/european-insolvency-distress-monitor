@@ -1,0 +1,66 @@
+{
+  "title": "European Corporate Insolvency & Distress Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Official Registry Sources",
+      "type": "array",
+      "description": "Official European government insolvency and bankruptcy registries to query. Leave empty to query all three registries.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "uk-gazette-insolvency",
+          "france-bodacc-insolvency",
+          "switzerland-shab-bankruptcy"
+        ],
+        "enumTitles": [
+          "UK The Gazette — Corporate Insolvency Notices",
+          "France BODACC — Procédures Collectives (Insolvencies & Liquidations)",
+          "Switzerland SHAB / SOGC — Bankruptcy Publications (KK)"
+        ]
+      },
+      "prefill": [
+        "uk-gazette-insolvency",
+        "france-bodacc-insolvency",
+        "switzerland-shab-bankruptcy"
+      ],
+      "default": [
+        "uk-gazette-insolvency",
+        "france-bodacc-insolvency",
+        "switzerland-shab-bankruptcy"
+      ]
+    },
+    "maxItems": {
+      "title": "Maximum Total Notices",
+      "type": "integer",
+      "description": "Maximum total insolvency notices to output across all selected registries.",
+      "default": 60,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "maxItemsPerSource": {
+      "title": "Maximum Notices per Registry",
+      "type": "integer",
+      "description": "Maximum notices to emit per registry source.",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "keywords": {
+      "title": "Keyword Filter (Optional)",
+      "type": "array",
+      "description": "Case-insensitive keywords matched against company name, procedure type, court/office, location, and summary (OR logic).",
+      "editor": "stringList",
+      "default": []
+    },
+    "sinceDate": {
+      "title": "Published Since Date (Optional)",
+      "type": "string",
+      "description": "Only include notices published on or after this ISO date (YYYY-MM-DD).",
+      "editor": "textfield",
+      "default": ""
+    }
+  }
+}
